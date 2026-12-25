@@ -1,11 +1,11 @@
-/* Keel. One deep-water palette, taken from the orb's own background, in both themes. */
-:root{color-scheme:dark;
-  --sea:#062d36;--well:#04222a;--lift:#0b3a45;--line:rgba(163,241,221,.17);--line2:rgba(163,241,221,.34);
-  --ink:#f1fcf8;--soft:#bcd8d7;--dim:#93b9b9;--glow:#a3f1dd;--coral:#ff9a7e;--sand:#ffd9a0;
-  --mine:#e8704f;--rest:#2fa596;--third:#b98a2e;--fourth:#6f9be8;--quiet:#2c6f74;--tint:163 241 221;
-  --land:#083a45;--coast:rgba(163,241,221,.42);--halo:rgba(163,241,221,.35);--people:150 206 202;--faint:rgba(150,206,202,.2);--edge:rgba(4,34,42,.85);--mix:lighter;--heat0:38 104 106;--heat1:176 84 58;--heat2:246 118 66;--heat3:255 200 116;
-  --paper:#f3ecdd;--pen:#12323a;--rule:#cfc3a9;
-  --serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+/* Keel. A shipwright's drawing: drafting linen, blue-black ink, blue waterlines, oak and brass. The colours are here; the drawing itself is at the end of the file. */
+:root{color-scheme:light;
+  --sea:#e8e3d5;--well:#efece2;--lift:#d8d3c2;--line:rgba(27,39,54,.2);--line2:rgba(27,39,54,.55);
+  --ink:#172230;--soft:#38434f;--dim:#4f5963;--glow:#1b4d7d;--coral:#8a4a17;--sand:#7a5510;
+  --mine:#9c4f12;--rest:#23658f;--third:#75650f;--fourth:#5a4b8c;--quiet:#6f8794;--tint:27 39 54;
+  --land:#f1eee5;--coast:rgba(27,39,54,.75);--halo:rgba(35,101,143,.35);--people:56 67 79;--faint:rgba(56,67,79,.28);--edge:rgba(241,238,229,.92);--mix:multiply;--heat0:140 160 168;--heat1:201 150 72;--heat2:178 92 24;--heat3:110 40 8;
+  --paper:#f8f6ef;--pen:#172230;--oak:#6d4522;--brass:#a57c2c; --rule:#cfc3a9;
+  --serif:'Besley',Rockwell,Georgia,serif;--sans:'Alegreya Sans','Gill Sans',Optima,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
   --pad:clamp(1.15rem,5vw,4.5rem);--read:41rem}
 *{box-sizing:border-box}
 html{background:var(--sea);-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
@@ -209,3 +209,52 @@ select{background:var(--well);border:1px solid var(--line2);border-radius:8px;mi
 
 /* keeping it on a phone */
 .appcard{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.4rem}.appcard img{flex:none;width:96px;height:96px;border-radius:22%}
+
+/* the drawing: linen, double rules, a title block for each question, and a keel down the page with a rib for each part */
+html:root{
+  body{font-size:1.1875rem;line-height:1.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .9' numOctaves='2' stitchTiles='stitch' result='a'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .16 -.04'/%3E%3C/filter%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .02' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .16 -.04'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3Crect width='300' height='300' filter='url(%23m)'/%3E%3C/svg%3E")}
+  h1,h2,h3{font-weight:500;letter-spacing:-.022em;line-height:1.16}h1{font-size:clamp(1.95rem,4.8vw,3.5rem)}h2{font-size:clamp(1.45rem,2.8vw,2.05rem)}h3{font-size:1.18rem;letter-spacing:-.01em}
+  .small,.hint,.chartsub,.legend,.saved,table,.chart figcaption,.toc,.qmeta,.pill{font-size:1.0313rem}
+  .lede,.big,.part.test p.big{font-family:var(--sans);font-weight:400;font-size:clamp(1.32rem,2.1vw,1.55rem);line-height:1.38;color:var(--soft)}.big{color:var(--ink)}
+  a{text-decoration-color:rgba(27,77,125,.45)}
+  .wash{mix-blend-mode:multiply}
+  .btn{border-radius:0;border-color:var(--ink);font-weight:700;font-size:1.125rem}.btn:hover{background:var(--well);border-color:var(--ink)}
+  .btn.main{background:var(--ink);border-color:var(--ink);color:#f3efe3;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 4px var(--brass)}.btn.main:hover{background:#243449}
+  .chip{border-radius:0;border-color:var(--line2);font-size:1.0625rem}.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#f3efe3}
+  textarea,input[type=text],input[type=number],input[type=search],select,.codebox,.ed,.sum,.banner,.towncard{border-radius:0}
+  .towncard{background:var(--well)}
+  .bar{border-bottom:1px solid var(--ink);background:var(--sea);box-shadow:0 3px 0 var(--sea),0 4px 0 var(--line2)}
+  .mark{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:1.2rem}.mark svg{stroke:var(--oak)}
+  .bar nav a{font-size:1.0625rem}.bar nav a[aria-current]::after{background:var(--oak);height:3px;border-radius:0}
+  .key{border-radius:0}.tip{background:var(--ink);color:#f3efe3;border-radius:0}
+  .kind{border-radius:0;border:1px solid}.kind.econ{background:none;color:#1b4d7d}.kind.stats{background:none;color:#7a5510}.kind.code{background:none;color:#8a3d12}
+
+  .rig{position:absolute;left:50%;top:50%;width:174%;transform:translate(-50%,-50%);overflow:visible;pointer-events:none}
+  .rig .st{fill:none;stroke:var(--ink);stroke-width:.0085}.rig .mid{stroke-width:.018}.rig .deck{fill:none;stroke:var(--ink);stroke-width:.007;stroke-dasharray:.05 .03}
+  .rig .wl{stroke:#2f6d9b;stroke-width:.007;opacity:.6}.rig .cl{stroke:#2f6d9b;stroke-width:.008;stroke-dasharray:.14 .03 .03 .03}
+  .rig .wash1{fill:rgba(165,124,44,.13)}.rig .oak{fill:#8a5a2e;stroke:var(--ink);stroke-width:.012}.rig .grain{stroke:var(--ink);stroke-width:.007;fill:none}
+  .rig .gap{fill:var(--sea)}.rig .thin{fill:none;stroke:var(--ink);stroke-width:.008}.rig text{font:500 .1px var(--serif);fill:var(--ink)}
+  .fig canvas{mask-image:radial-gradient(circle closest-side,#000 60.4%,transparent 61%);-webkit-mask-image:radial-gradient(circle closest-side,#000 60.4%,transparent 61%)}
+  .fig::before{inset:7%}
+  .orbit{z-index:2}
+  .home h1{font-weight:500;letter-spacing:.075em;text-transform:uppercase;font-size:clamp(4rem,10vw,8rem);line-height:1}
+  .home .drawn h1{letter-spacing:-.022em;text-transform:none;font-size:clamp(1.8rem,3.7vw,3.2rem);line-height:1.14}
+  .home .fam{color:var(--oak);font-weight:700;font-size:1.125rem}
+  .doors{border-top:1px solid var(--ink);box-shadow:0 -4px 0 -0px var(--sea),0 -5px 0 var(--line2)}
+  .foot{border-top:1px solid var(--ink)}
+
+  .qhead{position:relative;border:1px solid var(--ink);outline:1px solid var(--line2);outline-offset:3px;padding:.4rem 1.2rem 0;background:var(--well)}
+  .back{margin-bottom:.2rem}
+  .qmeta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:1.4rem -1.2rem 0;border-top:1px solid var(--ink)}.qmeta>*{padding:.55rem .9rem .6rem 1.2rem;white-space:normal;line-height:1.25}.qmeta>*+*{border-left:1px solid var(--line2);padding-left:.9rem}
+  .qhead>p:last-child{margin:1.2rem 0}
+  .qbody>div{position:relative;padding-left:3.1rem}
+  .qbody>div::before{content:'';position:absolute;left:0;top:-3rem;bottom:0;width:9px;background:linear-gradient(90deg,#4f3015,#8f6034 45%,#5d3a1a);border-inline:1px solid var(--ink)}
+  .part{position:relative}.part::before{content:'';position:absolute;left:-3.1rem;margin-left:7px;top:-1.75rem;width:2.75rem;height:3.1rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 50' preserveAspectRatio='none'%3E%3Cpath d='M0 0C1 26 14 43 42 45L41 47.5C12 47 1 38 0 16Z' fill='%23835729' stroke='%233a2210' stroke-width='1.1'/%3E%3Cpath d='M1 9C4 31 17 43.5 40 46' fill='none' stroke='%23b58a52' stroke-width='.9'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+  .part>h2{font-size:1.5rem}
+  @media(max-width:719px){.qmeta{grid-template-columns:1fr 1fr}.qmeta>*:nth-child(3){border-left:0;padding-left:1.2rem}.qmeta>*:nth-child(n+3){border-top:1px solid var(--line2)}
+    .qbody>div{padding-left:2.35rem;margin-left:-.35rem}.part::before{left:-2.35rem;width:2rem}
+    .home h1{font-size:4.2rem}.home .say{padding-top:1.1rem}.orbit{height:min(48svh,24.5rem)}.fig{width:min(63vw,32svh)}.bar nav{border-top:1px solid var(--ink);background:var(--well)}.bar nav a{font-size:1.0313rem}}
+  .path::before{width:8px;left:3px;background:linear-gradient(90deg,#5d3a1a,#8f6034 45%,#5d3a1a)}.path li::before{background:var(--sea);border-color:var(--ink)}.path li.open::before{background:var(--brass);border-color:var(--ink)}
+  .a5,.betcard{box-shadow:0 0 0 1px var(--line2),0 10px 22px rgba(23,34,48,.16)}
+  .stackt.gap tr:last-child td{font-weight:500}
+}
