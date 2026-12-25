@@ -46,8 +46,10 @@ document.addEventListener('input', e => { const k = e.target.dataset?.keep; if (
 K.box = (k, label, hint = '', extra = '') => `<label><span class="small soft">${K.esc(label)}</span><textarea data-keep="${k}" placeholder="${K.esc(hint)}" ${extra}>${K.esc(K.get(k))}</textarea></label><p class="saved" data-for="${k}" role="status">${K.get(k) ? 'Saved.' : ''}</p>`;
 K.words = s => (s.trim().match(/\S+/g) || []).length;
 
-// Handing over a file needs the reader's own press, and may not be offered in every view.
-K.downloads = window.claude?.use ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
+// Handing over a file needs the reader's own press. Inside Claude it goes through Claude, and anywhere else it is an ordinary browser download.
+// The link to the file is let go after a minute, not at once, because phones can still be reading it.
+const plain = { save: async ({ filename, data }) => { const a = document.createElement('a'), url = URL.createObjectURL(data); a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); } };
+K.downloads = window.claude?.use ? window.claude.use('downloads').catch(() => null) : Promise.resolve(plain);
 K.copy = async (text, note) => { try { await navigator.clipboard.writeText(text); note.textContent = 'Copied.'; } catch { note.textContent = 'This browser did not allow the copy. Select the text and copy it by hand.'; } };
 
 // ---- tooltip
