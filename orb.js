@@ -1,10 +1,10 @@
 // The orb on the title page. The drawing engine is Gaffa's own (orb-engine.js), used here in its glass look.
 {
-const K = window.Keel;
+const K = window.Keel, { $ } = K;
 K.orb = onSpin => {
   const art = window.NhuumArt, calm = K.calm(), box = document.createElement('div'); box.className = 'fig';
   box.innerHTML = '<canvas aria-hidden="true"></canvas><button type="button" class="grip" aria-label="The orb. Press it, or flick it, for a random question"></button>';
-  const [canvas, grip] = box.children, wash = K.$('.wash'), r = Math.random;
+  K.rig?.(box); const canvas = $('canvas', box), grip = $('.grip', box), wash = K.$('.wash'), r = Math.random;
   const world = { seed: Math.floor(r() * 1e9), count: 12, weights: [3, 3, 3, 3], dominant: 0, flow: .6, pace: .5, undo: .1, notes: .2, help: 0, night: .3, challenge: .4, trace: Array.from({ length: 12 }, r), etch: Array.from({ length: 60 }, () => r() * .6), weather: Math.floor(r() * 4), intensity: .5 + r() * .24, wind: r() * 1.7 - .85 };
   const ctx = art && canvas.getContext('2d');
   if (!ctx) { grip.onclick = onSpin; return { el: box, spin: onSpin, stop() {} }; }

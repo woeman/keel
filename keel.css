@@ -2,7 +2,8 @@
 :root{color-scheme:dark;
   --sea:#062d36;--well:#04222a;--lift:#0b3a45;--line:rgba(163,241,221,.17);--line2:rgba(163,241,221,.34);
   --ink:#f1fcf8;--soft:#bcd8d7;--dim:#93b9b9;--glow:#a3f1dd;--coral:#ff9a7e;--sand:#ffd9a0;
-  --mine:#e8704f;--rest:#2fa596;--third:#b98a2e;
+  --mine:#e8704f;--rest:#2fa596;--third:#b98a2e;--fourth:#6f9be8;--quiet:#2c6f74;--tint:163 241 221;
+  --land:#083a45;--coast:rgba(163,241,221,.42);--halo:rgba(163,241,221,.35);--people:150 206 202;--faint:rgba(150,206,202,.2);--edge:rgba(4,34,42,.85);--mix:lighter;--heat0:38 104 106;--heat1:176 84 58;--heat2:246 118 66;--heat3:255 200 116;
   --paper:#f3ecdd;--pen:#12323a;--rule:#cfc3a9;
   --serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
   --pad:clamp(1.15rem,5vw,4.5rem);--read:41rem}
@@ -25,7 +26,7 @@ button{cursor:pointer}
 .lede{font:300 clamp(1.2rem,2.1vw,1.5rem)/1.45 var(--serif);color:var(--soft);max-width:38rem;margin:0}
 
 /* bar */
-.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.35rem var(--pad);background:linear-gradient(var(--sea) 62%,rgba(6,45,54,0))}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.35rem var(--pad);background:linear-gradient(var(--sea) 62%,transparent)}
 .mark{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;color:var(--ink);text-decoration:none;font:400 1.45rem/1 var(--serif)}
 .mark svg{width:32px;height:19px;fill:none;stroke:var(--glow);stroke-width:1.8;stroke-linecap:round}
 .bar nav{display:flex;gap:.2rem}
@@ -152,7 +153,7 @@ details[open]>summary::before{transform:rotate(45deg)}
 .towncard{position:absolute;right:var(--pad);top:.6rem;width:16.5rem;max-width:52vw;background:rgba(4,34,42,.9);border:1px solid var(--line2);border-radius:10px;padding:.85rem 1rem}
 .towncard h3{font-size:1.25rem}.towncard p{font-size:.9375rem;color:var(--soft);margin:.25rem 0 0}
 @media(max-width:719px){.mapbox{height:min(68svh,34rem)}.towncard{top:auto;bottom:5.4rem;left:var(--pad);right:var(--pad);width:auto;max-width:none}.mapkey{font-size:.875rem}}
-.scale{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,#26686a,#b0543a 30%,#f67642 65%,#ffc874);margin:.6rem 0 .25rem}.scale+span{display:flex;justify-content:space-between;font-size:.875rem}
+.scale{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,rgb(var(--heat0)),rgb(var(--heat1)) 30%,rgb(var(--heat2)) 65%,rgb(var(--heat3)));margin:.6rem 0 .25rem}.scale+span{display:flex;justify-content:space-between;font-size:.875rem}
 .num{font:300 clamp(2.6rem,6vw,4.2rem)/1 var(--serif);letter-spacing:-.03em;margin:0 0 .5rem}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 2.6rem;margin-top:2rem}.trio>div{border-top:1px solid var(--line2);padding-top:1rem}.trio p{color:var(--soft);font-size:1rem}
 @media(max-width:759px){.trio{grid-template-columns:minmax(0,1fr)}}
