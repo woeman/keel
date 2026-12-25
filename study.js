@@ -57,7 +57,7 @@ mount(root) {
 const stops = () => [0, .3, .65, 1].map((q, i) => [q, K.tok('heat' + i).split(' ').map(Number)]);
 const colour = (v, stopRGB) => { const u = Math.max(0, Math.min(1, (v - 12) / 48)); let i = 1; while (u > stopRGB[i][0]) i++; const [a, A] = stopRGB[i - 1], [b, B] = stopRGB[i], k = (u - a) / (b - a); return A.map((c, j) => Math.round(c + (B[j] - c) * k)); };
 K.mapPaint = (g, M, w, h, at, sel, ratio) => {   // draws one frame; at is 0 to 3 across the four censuses
-  const phone = w < 720, padT = phone ? h * .24 : h * .03, padB = phone ? 92 : 84, lat = v => -Math.log(Math.tan(Math.PI / 4 + v * Math.PI / 360)) * 180 / Math.PI, x0 = 112.6, x1 = 154.2, y0 = lat(-10.2), y1 = lat(-43.9);
+  const phone = w < 720, padT = phone ? h * .31 : h * .03, padB = phone ? 92 : 84, lat = v => -Math.log(Math.tan(Math.PI / 4 + v * Math.PI / 360)) * 180 / Math.PI, x0 = 112.6, x1 = 154.2, y0 = lat(-10.2), y1 = lat(-43.9);
   const k = Math.min((w - (phone ? 20 : 120)) / (x1 - x0), (h - padT - padB) / (y1 - y0)), ox = phone ? (w - k * (x1 - x0)) / 2 : Math.min(w - k * (x1 - x0) - 60, (w - k * (x1 - x0)) * .58), oy = padT + (h - padT - padB - k * (y1 - y0)) / 2;
   const P = (x, y) => [ox + (x - x0) * k, oy + (lat(y) - y0) * k];
   g.setTransform(ratio, 0, 0, ratio, 0, 0); 
