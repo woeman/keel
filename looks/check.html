@@ -1,4 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>Install check</title><body style="font:18px/1.5 monospace;padding:20px"><h1>Install check</h1><pre id="o">waiting</pre><script>
-setTimeout(async()=>{const o=[];try{const r=await navigator.serviceWorker.getRegistration('../');o.push('worker: '+(r?(r.active?.state||'no active')+' scope '+new URL(r.scope).pathname.slice(-12):'none'),'controls this page: '+!!navigator.serviceWorker.controller);for(const k of await caches.keys())o.push(k+': '+(await (await caches.open(k)).keys()).length+' files');
-const m=await (await fetch('../manifest.webmanifest')).json();for(const i of m.icons){const b=await createImageBitmap(await (await fetch('../'+i.src)).blob());o.push(i.src+' says '+i.sizes+', is '+b.width+'x'+b.height)}
-o.push('start '+new URL(m.start_url,new URL('../manifest.webmanifest',location)).pathname.slice(-12))}catch(e){o.push('error '+e)}document.getElementById('o').textContent=o.join('\n')},2500)</script>
