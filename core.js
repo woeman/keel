@@ -8,6 +8,8 @@ K.esc = s => String(s ?? '').replace(/[&<>"']/g, c => map[c]);
 // Straight quotes to printed ones, then escape.
 K.t = s => K.esc(String(s ?? '').replace(/(^|[\s(\[“])'/g, '$1‘').replace(/'/g, '’').replace(/(^|[\s(\[‘])"/g, '$1“').replace(/"/g, '”').replace(/ - /g, ' – '));
 K.link = (u, label) => /^https:\/\//.test(u || '') ? `<a href="${K.esc(u)}" target="_blank" rel="noopener">${label}</a>` : label;
+// A colour or font from the style sheet, for things drawn on a canvas.
+K.tok = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
 K.calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 K.signed = (v, d = 2) => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(d);
 K.byId = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));

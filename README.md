@@ -20,6 +20,13 @@ Anything typed into the page is saved in that browser only.
 
 `keel-a5-sheets.pdf` has one A5 sheet for each question.
 
+## Put it on a phone
+
+Open the page on the phone and tap **Put Keel on your phone** at the bottom. `sw.js` saves a copy so it opens without a connection. The network always comes first, so a new version shows the next time Keel is opened. What you type stays in the browser's own storage, and `sw.js` never touches it.
+
+- `node --test tests/sw.test.mjs` checks the saved copy. A file that a page loads later, not from `index.html`, has to be added to `LATER` in `sw.js`.
+- `python3 tools/icons.py picture.png` makes every icon size from one square picture.
+
 ## What the worked study found
 
 It covers 46 regional places in the censuses of 2006, 2011, 2016 and 2021. For each extra percentage point of workers in mining in 2006, compared with other regional places in the same state and census:
