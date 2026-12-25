@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+work/
+mining-pipeline/data/
+mining-pipeline/output/
+private*
+*-notes.md

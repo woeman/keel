@@ -1,0 +1,14 @@
+ga_commodity,price_series,match_quality,note
+Iron ore,"Iron ore, cfr spot",direct,
+Iron,"Iron ore, cfr spot",direct,Geoscience Australia lists iron deposits under both names
+Hematite,"Iron ore, cfr spot",direct,Hematite is the main iron ore mineral
+Coal - black,"Coal, Australian",partial,The World Bank series is thermal (power station) coal only. Steelmaking coal has no series in this file
+Gold,Gold,direct,
+Copper,Copper,direct,
+Nickel,Nickel,direct,
+Zinc,Zinc,direct,
+Lead,Lead,direct,
+Tin,Tin,direct,
+Tin oxide/cassiterite,Tin,direct,Cassiterite is the main tin ore mineral
+Silver,Silver,direct,
+Bauxite,Aluminum,proxy,Bauxite is the ore; the price is for refined aluminium metal
