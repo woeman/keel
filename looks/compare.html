@@ -3,8 +3,9 @@
 <body aria-hidden="true"><script>
 // ?s=plan:home,plan:q-longloans&k=1.1&y=0 lays screens out at phone size, magnified k times. y scrolls the page inside each one.
 const p=new URLSearchParams(location.search),k=+(p.get('k')||1),w=+(p.get('w')||390),h=+(p.get('h')||844);
-for(const [i,s] of p.get('s').split(',').entries()){const [l,v]=s.split(':'),d=document.createElement('div'),f=document.createElement('iframe');d.style.cssText=`width:${w*k}px;height:${h*k}px`;f.style.cssText=`width:${w}px;height:${h}px;transform:scale(${k})`;f.src=`../index.html?look=${l}#${v}`;d.append(f);document.body.append(d);
+for(const [i,s] of p.get('s').split(',').entries()){const [l,v]=s.split(':'),d=document.createElement('div'),f=document.createElement('iframe');d.style.cssText=`width:${w*k}px;height:${h*k}px`;f.style.cssText=`width:${w}px;height:${h}px;transform:scale(${k})`;setTimeout(()=>f.src=`../index.html?look=${l}#${v}`,2500);d.append(f);document.body.append(d);
  f.onload=()=>f.contentDocument.head.insertAdjacentHTML('beforeend','<style>.keys{display:none}html{scrollbar-width:none}</style>');
- if(p.get('y'))setTimeout(()=>f.contentWindow.scrollTo(0,+p.get('y').split(',')[i]||+p.get('y').split(',')[0]),3000)}
+ const at=(p.get('at')||'').split(','),q=at[i]||at[0]; // at: a height, a selector to scroll to, or !selector to press
+ if(q)setTimeout(()=>{const W=f.contentWindow,D=f.contentDocument;if(q[0]==='!')D.querySelector(q.slice(1)).click();else if(+q)W.scrollTo(0,+q);else W.scrollTo(0,D.querySelector(q).getBoundingClientRect().top+W.scrollY-90)},7000)}
 document.body.style.marginTop=(p.get('up')||0)+'px';
 </script>
