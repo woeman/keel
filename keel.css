@@ -113,7 +113,7 @@ details[open]>summary::before{transform:rotate(45deg)}
 @media(max-width:859px){.famblock{grid-template-columns:minmax(0,1fr);gap:1rem;padding-top:2rem}.famblock header{position:static}.tools{position:static}}
 
 .qhead{max-width:60rem}.back{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:none;margin-bottom:.6rem}.back:hover{color:var(--ink)}
-.qhead .lede{margin-top:1.2rem}.qmeta{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin-top:1.4rem;color:var(--soft);font-size:.9375rem}
+.qhead .lede{margin-top:1.2rem}.qmeta{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem 1.4rem;margin-top:1.4rem;color:var(--soft);font-size:.9375rem}
 .qbody{display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:4rem;margin-top:3rem;align-items:start}
 .qbody>div{max-width:46rem;min-width:0}
 .toc{position:sticky;top:5.5rem;font-size:.9375rem}.toc a{display:flex;align-items:center;min-height:36px;color:var(--dim);text-decoration:none;border-left:2px solid var(--line);padding-left:.9rem}.toc a:hover{color:var(--ink)}.toc a.on{color:var(--ink);border-color:var(--glow)}
