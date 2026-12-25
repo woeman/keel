@@ -21,7 +21,7 @@ html[data-look=dock]{color-scheme:dark;
   .rig{position:absolute;left:50%;top:50%;width:174%;transform:translate(-50%,-50%);overflow:visible;pointer-events:none}.rig .reg{font:400 .44px var(--stencil);fill:#fbf3ea}
   .fig canvas{mask-image:radial-gradient(circle closest-side,#000 60.4%,transparent 61%);-webkit-mask-image:radial-gradient(circle closest-side,#000 60.4%,transparent 61%)}.fig::before{inset:7%}
   .orbit{z-index:2;isolation:isolate;margin-right:calc(var(--pad)*-1)}
-  .orbit::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent calc(50% - 6px),#fbf3ea 0 calc(50% + 6px),transparent 0),repeating-linear-gradient(90deg,transparent 0 calc(33.3% - 1px),rgba(255,255,255,.07) 0 33.3%),linear-gradient(#1d1a15,#15130f 50%,transparent 0)}
+  .home{background:linear-gradient(var(--steel) 0 16px,var(--paper) 0 26px,transparent 0)}
   .home h1{font-family:var(--stencil);font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(5rem,13vw,10.5rem);line-height:.95}.home .drawn h1{font-family:var(--serif);font-weight:600;text-transform:none;letter-spacing:-.008em;font-size:clamp(2.2rem,4.5vw,4rem);line-height:1.06}
   .home .fam{font-weight:600}
   .foot{border-top:6px solid var(--paper);background:var(--steel)}

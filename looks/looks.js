@@ -20,7 +20,7 @@ const ticks = (r, a, b, n, big) => Array.from({ length: n }, (_, i) => { const t
 const RIG = {
   plan: () => `<defs><linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9cf8d"/><stop offset=".3" stop-color="#9a7327"/><stop offset=".55" stop-color="#e3c47a"/><stop offset=".8" stop-color="#7a5817"/><stop offset="1" stop-color="#c9a350"/></linearGradient></defs>${bodyPlan()}<circle class="gap" r="1.13"/><circle r="1.045" fill="none" stroke="url(#brass)" stroke-width=".07"/><circle class="thin" r="1.083"/><circle class="thin" r="1.008"/>`,
   flag: () => '<circle r="1.05" fill="#fff"/><circle r="1.05" fill="none" stroke="#0d1017" stroke-width=".022"/>',
-  dock: () => `<circle r="1.1" fill="none" stroke="#fbf3ea" stroke-width=".13"/><text class="reg" x="-1.38" y="-.13" text-anchor="middle">K</text><text class="reg" x="1.38" y="-.13" text-anchor="middle">L</text>`
+  dock: () => `<path d="M-1.6 0H-1.1M1.1 0H1.6" stroke="#fbf3ea" stroke-width=".11"/><circle r="1.1" fill="none" stroke="#fbf3ea" stroke-width=".13"/><text class="reg" x="-1.38" y="-.14" text-anchor="middle">K</text><text class="reg" x="1.38" y="-.14" text-anchor="middle">L</text>`
 };
 if (look) K.rig = box => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '-2 -2 4 4'); s.setAttribute('class', 'rig'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = RIG[look](); box.prepend(s); };
 

@@ -206,3 +206,6 @@ select{background:var(--well);border:1px solid var(--line2);border-radius:8px;mi
 .banner{border:1px solid var(--line2);border-radius:10px;background:var(--well);padding:1rem 1.2rem;margin-top:1.6rem;max-width:46rem}
 @media(min-width:720px) and (max-width:899px){.bar nav a[href="#about"]{display:none}.bar nav a{padding:0 .6rem}}
 .mining .first h2{margin-bottom:1rem}.mining details>.scroll{margin-bottom:1rem}
+
+/* keeping it on a phone */
+.appcard{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.4rem}.appcard img{flex:none;width:96px;height:96px;border-radius:22%}
